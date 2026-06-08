@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multiplication in Turing Machine using Subroutines</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="nav">
+  <span class="brand">TM <span class="cy">×</span> Simulator</span>
+  <div id="dots"></div>
+  <div class="nav-r">
+    <button onclick="go(-1)" class="nb">‹</button>
+    <span id="cnt" class="cnt">1/13</span>
+    <button onclick="go(1)" class="nb">›</button>
+  </div>
+</nav>
+<div id="bar"><div id="fill"></div></div>
+
+<main id="deck">
+
+<!-- 0: TITLE -->
+<section class="slide on" data-i="0">
+  <div class="sc title-sc">
+    <div class="glow-orb"></div>
+    <p class="tag">Theory of Computation</p>
+    <h1 class="hero-title">Multiplication in<br><span class="cy">Turing Machine</span></h1>
+    <h2 class="hero-sub">Using Subroutines</h2>
+    <p class="hero-desc">An Interactive Step-by-Step Simulation</p>
+    <div class="hero-chips"><span class="chip">Interactive</span><span class="chip">Visual</span><span class="chip chip-hl">2 × 3 = 6</span></div>
+    <button class="cta" onclick="go(1)">Begin Exploration →</button>
+  </div>
+</section>
+
+<!-- 1: WHAT IS TM -->
+<section class="slide" data-i="1">
+  <div class="sc">
+    <p class="tag">Fundamentals</p>
+    <h1>What is a <span class="cy">Turing Machine</span>?</h1>
+    <div class="grid4">
+      <div class="card glow-card"><div class="ci">📜</div><h3>Infinite Tape</h3><p>Divided into cells, each holding a symbol. Extends infinitely in both directions.</p></div>
+      <div class="card glow-card"><div class="ci">📍</div><h3>Read/Write Head</h3><p>Reads and writes symbols on the tape. Moves left or right one cell at a time.</p></div>
+      <div class="card glow-card"><div class="ci">⚙️</div><h3>Finite Control</h3><p>A finite set of states with a transition function, including start and accept states.</p></div>
+      <div class="card glow-card"><div class="ci">🔄</div><h3>Transition Function</h3><p>δ(q, a) = (q', b, D) — read symbol, write symbol, move direction, change state.</p></div>
+    </div>
+    <div class="formula-box"><span class="dim">Formal Definition</span><span class="mono cy formula">M = ( Q, Σ, Γ, δ, q₀, B, F )</span></div>
+  </div>
+</section>
+
+<!-- 2: UNARY -->
+<section class="slide" data-i="2">
+  <div class="sc">
+    <p class="tag">Encoding</p>
+    <h1><span class="cy">Unary</span> Representation</h1>
+    <div class="unary-box">
+      <div class="ur"><span class="ul">2 =</span><div class="uc"><span class="cell c1">1</span><span class="cell c1">1</span></div></div>
+      <div class="ur"><span class="ul">3 =</span><div class="uc"><span class="cell c2">1</span><span class="cell c2">1</span><span class="cell c2">1</span></div></div>
+      <div class="sep-line"></div>
+      <div class="ur"><span class="ul">Input =</span><div class="uc"><span class="cell c1">1</span><span class="cell c1">1</span><span class="cell cs">0</span><span class="cell c2">1</span><span class="cell c2">1</span><span class="cell c2">1</span><span class="cell cs">0</span><span class="cell cd">B</span><span class="cell cd">B</span><span class="cell cd">B</span></div></div>
+      <div class="ur"><span class="ul">Output =</span><div class="uc"><span class="cell cg">1</span><span class="cell cg">1</span><span class="cell cg">1</span><span class="cell cg">1</span><span class="cell cg">1</span><span class="cell cg">1</span></div></div>
+    </div>
+    <p class="note">Numbers separated by <span class="mono cy">0</span> delimiter. Output: six 1s in unary = decimal 6.</p>
+  </div>
+</section>
+
+<!-- 3: MAIN IDEA (REDESIGNED) -->
+<section class="slide" data-i="3">
+  <div class="sc">
+    <p class="tag">Core Algorithm</p>
+    <h1>Multiplication = <span class="cy">Repeated Addition</span></h1>
+    <div class="insight-box">
+      <div class="insight-badge">KEY INSIGHT</div>
+      <div class="insight-formula">m × n = <span class="cy">n + n + ... + n</span> <span class="dim">(m times)</span></div>
+    </div>
+    <div class="rounds-section">
+      <h3 class="rounds-title">FOR <span class="cy">2</span> × <span class="pk">3</span> :</h3>
+      <div class="round-cards">
+        <div class="round-card">
+          <div class="round-badge r1">Round 1</div>
+          <p>Mark 1st <span class="mono cy">1</span> → copy <span class="mono pk">111</span></p>
+          <div class="mini-tape"><span class="mc mr">B</span><span class="mc">1</span><span class="mc">0</span><span class="mc">1</span><span class="mc">1</span><span class="mc">1</span><span class="mc">0</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span></div>
+          <p class="round-out">Output: <span class="mono cg-t">111</span></p>
+        </div>
+        <div class="round-arrow">→</div>
+        <div class="round-card">
+          <div class="round-badge r2">Round 2</div>
+          <p>Mark 2nd <span class="mono cy">1</span> → copy <span class="mono pk">111</span></p>
+          <div class="mini-tape"><span class="mc mr">B</span><span class="mc mr">B</span><span class="mc">0</span><span class="mc">1</span><span class="mc">1</span><span class="mc">1</span><span class="mc">0</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span></div>
+          <p class="round-out">Output: <span class="mono cg-t">111111</span></p>
+        </div>
+      </div>
+      <div class="result-check">✓ Result: <span class="cy">6 ones</span> = 2 × 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: MODULE STRUCTURE -->
+<section class="slide" data-i="4">
+  <div class="sc">
+    <p class="tag">Architecture</p>
+    <h1>Module <span class="cy">Structure</span></h1>
+    <div class="modules-grid">
+      <div class="module-box main-mod">
+        <div class="mod-header cy-bg">Main Controller</div>
+        <div class="mod-states"><span class="ms">q0</span><span class="ms">q1</span><span class="ms">q6</span><span class="ms ms-acc">q<sub>acc</sub></span></div>
+        <p class="mod-desc">Manages iteration, cleanup, and accept</p>
+      </div>
+      <div class="module-arrows">
+        <div class="mod-arrow call-arrow"><span class="arrow-line"></span><span class="arrow-label cy">call</span></div>
+        <div class="mod-arrow return-arrow"><span class="arrow-line"></span><span class="arrow-label yl">return</span></div>
+        <div class="repeat-label">Repeat <span class="cy">m</span> times</div>
+      </div>
+      <div class="module-box sub-mod">
+        <div class="mod-header pk-bg">Copy Subroutine</div>
+        <div class="mod-states"><span class="ms ms-pk">q2</span><span class="ms ms-pk">q3</span><span class="ms ms-pk">q4</span><span class="ms ms-pk">q5</span></div>
+        <p class="mod-desc">Copies multiplier to output area</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: HIGH-LEVEL ALGORITHM -->
+<section class="slide" data-i="5">
+  <div class="sc">
+    <p class="tag">Procedure</p>
+    <h1>High-Level <span class="cy">Algorithm</span></h1>
+    <div class="algo-card">
+      <div class="algo-steps">
+        <div class="as"><span class="an">1</span><div class="at"><span class="ak">Scan left:</span> find a <span class="mono cy">1</span> in multiplier, erase it → <span class="mono">B</span></div></div>
+        <div class="as"><span class="an">2</span><div class="at"><span class="ak">Scan right</span> past separator <span class="mono cy">0</span> to reach multiplicand</div></div>
+        <div class="as"><span class="an">3</span><div class="at"><span class="ak">Run Copy Subroutine:</span> copy all <span class="mono pk">1</span>s to the output area</div></div>
+        <div class="as"><span class="an">4</span><div class="at"><span class="ak">Restore markers,</span> return to start via <span class="mono cy">q0</span></div></div>
+        <div class="as"><span class="an">5</span><div class="at"><span class="ak">Repeat</span> until multiplier is all <span class="mono">B</span>s</div></div>
+        <div class="as as-final"><span class="an an-g">6</span><div class="at"><span class="ak">Cleanup</span> remaining symbols → <span class="mono cg-t">Accept</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6: TAPE STRUCTURE -->
+<section class="slide" data-i="6">
+  <div class="sc">
+    <p class="tag">Structure</p>
+    <h1>Tape <span class="cy">Layout</span></h1>
+    <div class="tape-layout">
+      <div class="tz"><div class="tl c1b">Multiplicand (2)</div><div class="tr"><span class="cell c1">1</span><span class="cell c1">1</span></div></div>
+      <div class="tz"><div class="tl csb">Sep</div><div class="tr"><span class="cell cs">0</span></div></div>
+      <div class="tz"><div class="tl c2b">Multiplier (3)</div><div class="tr"><span class="cell c2">1</span><span class="cell c2">1</span><span class="cell c2">1</span></div></div>
+      <div class="tz"><div class="tl csb">Sep</div><div class="tr"><span class="cell cs">0</span></div></div>
+      <div class="tz"><div class="tl cdb">Output Area</div><div class="tr"><span class="cell cd">B</span><span class="cell cd">B</span><span class="cell cd">B</span><span class="cell cd">B</span><span class="cell cd">B</span><span class="cell cd">B</span></div></div>
+    </div>
+    <p class="note">Initial tape: <span class="mono cy">1 1 0 1 1 1 0 B B B B B B</span></p>
+  </div>
+</section>
+
+<!-- 7: STATE DIAGRAM -->
+<section class="slide" data-i="7">
+  <div class="sc">
+    <p class="tag">State Machine</p>
+    <h1>State <span class="cy">Diagram</span></h1>
+    <div class="dia-wrap"><svg id="svgStatic" viewBox="0 0 960 560"></svg></div>
+    <div class="legend"><span><span class="ld ld-start"></span>Start</span><span><span class="ld ld-acc"></span>Accept</span><span><span class="ld ld-sub"></span>Subroutine</span></div>
+  </div>
+</section>
+
+<!-- 8: COPY SUBROUTINE -->
+<section class="slide" data-i="8">
+  <div class="sc">
+    <p class="tag">Subroutine Detail</p>
+    <h1>Copy <span class="cy">Subroutine</span></h1>
+    <div class="sub-cards">
+      <div class="scard"><div class="sname pk">q2</div><p>Find next unmarked <span class="mono">1</span>, mark as <span class="mono cy">Y</span></p></div>
+      <div class="sarr">→</div>
+      <div class="scard"><div class="sname pk">q3</div><p>Move right to blank <span class="mono">B</span>, write <span class="mono cy">1</span></p></div>
+      <div class="sarr">→</div>
+      <div class="scard"><div class="sname pk">q4</div><p>Move left, find <span class="mono cy">Y</span> marker</p></div>
+      <div class="sarr">→</div>
+      <div class="scard"><div class="sname pk">q5</div><p>Restore all <span class="mono cy">Y</span>→<span class="mono">1</span>, return</p></div>
+    </div>
+    <p class="note">Copies each 1 from multiplier to output one at a time, then restores Y markers back to 1.</p>
+  </div>
+</section>
+
+<!-- 9: SIMULATION -->
+<section class="slide" data-i="9">
+  <div class="sc sim-sc">
+    <div class="sim-header">
+      <p class="tag">Live Simulation</p>
+      <h1>Step-by-Step <span class="cy">Execution</span></h1>
+    </div>
+    <div class="sim-dia-wrap"><svg id="svgSim" viewBox="0 0 960 480"></svg></div>
+    <div class="tape-section">
+      <div class="tape-area">
+        <div class="head-arrow" id="headArr">
+          <span class="head-pointer">▼</span>
+          <span class="head-label">HEAD</span>
+        </div>
+        <div class="tape-row" id="tapeRow"></div>
+      </div>
+    </div>
+    <div class="sim-panel">
+      <div class="sim-panel-top">
+        <div class="phase-indicator">
+          <span class="phase-dot"></span>
+          <span class="phase-text" id="sPhase">Main Controller</span>
+        </div>
+        <div class="sim-info">
+          <div class="si"><span class="sl">State</span><span class="sv" id="sState">q0</span></div>
+          <div class="si"><span class="sl">Read</span><span class="sv" id="sRead">—</span></div>
+          <div class="si"><span class="sl">Write</span><span class="sv" id="sWrite">—</span></div>
+          <div class="si"><span class="sl">Move</span><span class="sv" id="sMove">—</span></div>
+          <div class="si"><span class="sl">Step</span><span class="sv" id="sStep">0</span></div>
+        </div>
+      </div>
+      <div class="sim-action" id="sAction">Ready to begin multiplication of 2 × 3</div>
+      <div class="sim-desc" id="sDesc">Press Next Step or Play to begin.</div>
+      <div class="sim-progress-bar"><div class="sim-progress-fill" id="simProgress"></div></div>
+      <div class="sim-progress-text" id="simProgressTxt">0 / 0</div>
+      <div class="sim-ctrls">
+        <button class="cb" onclick="simReset()">⟲ Reset</button>
+        <button class="cb" onclick="simPrev()">◀ Prev</button>
+        <button class="cb pri" onclick="simNext()">Next Step ▶</button>
+        <button class="cb au" id="btnAuto" onclick="simAuto()">▶ Play</button>
+        <div class="speed-ctrl">
+          <span class="speed-label">Speed</span>
+          <button class="sp-btn" data-sp="1200" onclick="setSpeed(this)">Slow</button>
+          <button class="sp-btn active" data-sp="600" onclick="setSpeed(this)">Med</button>
+          <button class="sp-btn" data-sp="250" onclick="setSpeed(this)">Fast</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10: EXECUTION TIMELINE -->
+<section class="slide" data-i="10">
+  <div class="sc">
+    <p class="tag">Execution Overview</p>
+    <h1>Full Execution <span class="cy">Timeline</span></h1>
+    <p class="timeline-sub"><span class="mono">11</span> × <span class="mono">111</span> → <span class="mono cg-t">111111</span></p>
+    <div class="phases">
+      <div class="phase-card">
+        <div class="phase-badge ph1">Phase 1</div>
+        <h3>Mark & Scan</h3>
+        <div class="mini-tape mt-sm"><span class="mc mr">B</span><span class="mc">1</span><span class="mc ms-s">0</span><span class="mc mh">1</span><span class="mc">1</span><span class="mc">1</span><span class="mc ms-s">0</span><span class="mc">B</span><span class="mc">B</span><span class="mc">B</span></div>
+        <p class="ph-desc">q0 erases first 1, q1 scans right past separator to reach multiplier</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-badge ph2">Phase 2</div>
+        <h3>Copy ×1</h3>
+        <div class="mini-tape mt-sm"><span class="mc mr">B</span><span class="mc">1</span><span class="mc ms-s">0</span><span class="mc my">Y</span><span class="mc my">Y</span><span class="mc my">Y</span><span class="mc ms-s">0</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span></div>
+        <p class="ph-desc">Copy subroutine marks each 1→Y, copies to output, restores Y→1</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-badge ph3">Phase 3</div>
+        <h3>Copy ×2 → Done</h3>
+        <div class="mini-tape mt-sm"><span class="mc mr">B</span><span class="mc mr">B</span><span class="mc ms-s">0</span><span class="mc">1</span><span class="mc">1</span><span class="mc">1</span><span class="mc ms-s">0</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span><span class="mc mg">1</span></div>
+        <p class="ph-desc">Second round copies 111 again → cleanup erases separators</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11: FINAL RESULT -->
+<section class="slide" data-i="11">
+  <div class="sc title-sc">
+    <div class="glow-orb"></div>
+    <p class="tag">Final Result</p>
+    <h1>Final Tape After <span class="cy">Cleanup</span></h1>
+    <div class="final-tape">
+      <span class="cell cd big">B</span><span class="cell cd big">B</span><span class="cell cd big">B</span><span class="cell cd big">B</span><span class="cell cd big">B</span><span class="cell cd big">B</span><span class="cell cd big">B</span>
+      <span class="cell cg big">1</span><span class="cell cg big">1</span><span class="cell cg big">1</span><span class="cell cg big">1</span><span class="cell cg big">1</span><span class="cell cg big">1</span>
+    </div>
+    <div class="res-eq"><span class="bn">2</span><span class="bo">×</span><span class="bn">3</span><span class="bo">=</span><span class="bn cg-t">6</span><span class="res-check">✓</span></div>
+    <p class="res-detail">Six 1s in unary = decimal <span class="cy">6</span> • Machine halts in <span class="mono cg-t">q<sub>acc</sub></span></p>
+  </div>
+</section>
+
+<!-- 12: CONCLUSION -->
+<section class="slide" data-i="12">
+  <div class="sc title-sc">
+    <div class="glow-orb"></div>
+    <p class="tag">Summary</p>
+    <h1><span class="cy">Conclusion</span></h1>
+    <div class="conc">
+      <p>✦ Turing Machines perform multiplication via unary representation</p>
+      <p>✦ The Copy Subroutine modularizes complex tape operations</p>
+      <p>✦ The multiplier is copied once per unit of the multiplicand</p>
+      <p>✦ Subroutines enable reusability and scalable design</p>
+      <p>✦ Demonstrates the computational power and universality of TMs</p>
+    </div>
+    <p class="meta">Theory of Computation <span class="cy">•</span> Thank You</p>
+  </div>
+</section>
+
+</main>
+<div class="kh">Use <kbd>←</kbd> <kbd>→</kbd> to navigate</div>
+<script src="script.js"></script>
+</body>
+</html>
